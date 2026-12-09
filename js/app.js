@@ -21,6 +21,8 @@ TextQR.App = (function() {
         document.getElementById('stopScanBtn').addEventListener('click', TextQR.Scanner.stop);
         document.getElementById('copyScanBtn').addEventListener('click', TextQR.Scanner.copyResult);
         document.getElementById('openLinkBtn').addEventListener('click', TextQR.Scanner.openLink);
+        // Image upload for local QR scanning
+TextQR.Scanner.initUpload();
 
         // History filter
         document.querySelectorAll('#historyFilter .segment-btn').forEach(function(b) {

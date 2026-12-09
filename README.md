@@ -4,18 +4,19 @@ A beautiful, privacy-first QR code generator and scanner. Designed for iPhone us
 
 Privacy: 100 percent local
 Modules: IIFE namespace
-Dependencies: none
+Dependencies: qrcode-generator (self-hosted), jsQR (self-hosted)
 
 ## Features
 
-- Generate QR: Turn any text or URL into a QR code instantly
-- Scan QR: Camera-based scanner with native API plus jsQR fallback
-- History: Toggle ON or OFF, saves generate and scan records locally
-- Themes: Three themes: Blush, Neutral, Sage
-- Privacy: Zero data leaves your device. No servers, no tracking, no CDN calls
-- Haptic: Vibrates on successful scan (iOS and Android)
-- Share: Native share sheet or save directly to photos
-- PWA-ready: Add to home screen on iOS and Android
+- 🔲 Generate QR: Turn any text or URL into a real, scannable QR code instantly (with proper quiet zone padding)
+- 📷 Scan QR: Camera-based scanner with native API plus jsQR fallback
+- 🖼 Upload QR: Decode QR codes from local images in your gallery
+- 🕐 History: Toggle ON or OFF, saves generate and scan records locally
+- 🎨 Themes: Three themes: Neutral (default), Blush, Sage
+- 🔒 Privacy: Zero data leaves your device. No servers, no tracking, no CDN calls
+- 📳 Haptic: Vibrates on successful scan (iOS and Android)
+- 📤 Share: Native share sheet or save directly to photos
+- 📱 PWA-ready: Add to home screen on iOS and Android
 
 ## File Structure
 
@@ -27,7 +28,8 @@ textqr/
     components.css
   js/
     lib/
-      jsQR.js
+      jsQR.min.js
+      qrcode.js
     config.js
     generator.js
     history.js
@@ -39,12 +41,13 @@ textqr/
 
 ## Getting Started
 
-1. Download jsQR (one-time setup):
+1. Download dependencies (one-time setup):
 
    cd textqr/js/lib/
    curl -O https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js
+   curl -O https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js
 
-   Privacy note: jsQR is downloaded once to your own server. After that, zero external requests are made.
+   Privacy note: Both libraries are downloaded once to your own server. After that, zero external requests are made.
 
 2. Serve over HTTPS:
 
@@ -57,27 +60,30 @@ textqr/
 
 ## Themes
 
-- Blush: Pink to Lavender. Romantic, playful, feminine.
-- Neutral: Warm taupe to Charcoal. Minimalist, editorial, sophisticated.
-- Sage: Eucalyptus green to Terracotta. Earthy, boho, organic.
+- 🟤 Neutral: Warm taupe to Charcoal. Minimalist, editorial, sophisticated. (Default)
+- 🩷 Blush: Pink to Lavender. Romantic, playful, feminine.
+- 🌿 Sage: Eucalyptus green to Terracotta. Earthy, boho, organic.
 
 Switch anytime from Settings. Theme preference persists via localStorage.
 
 ## Platform Support
 
-- iPhone Safari: Generate yes, Scan yes (Native BarcodeDetector), Share yes. Best experience, iOS 17+
-- Android Chrome: Generate yes, Scan yes (jsQR fallback), Share yes. Fully functional
-- Desktop Chrome: Generate yes, Scan yes (Native or jsQR), Share yes. Works with webcam
-- Firefox: Generate yes, Scan yes (jsQR fallback), Share yes. Fully functional
-- Older iPhones iOS 15/16: Generate yes, Scan yes (jsQR fallback), Share yes. Graceful degradation
+| Platform | Generate | Scan | Upload | Share |
+|----------|----------|------|--------|-------|
+| iPhone Safari 17+ | ✅ | ✅ Native + jsQR | ✅ | ✅ |
+| Android Chrome | ✅ | ✅ jsQR | ✅ | ✅ |
+| Desktop Chrome | ✅ | ✅ Native/jsQR | ✅ | ✅ |
+| Firefox | ✅ | ✅ jsQR | ✅ | ✅ |
+| iPhone iOS 15/16 | ✅ | ✅ jsQR | ✅ | ✅ |
 
 ## Privacy
 
-- No analytics: zero tracking scripts
-- No external requests: after initial load, the app is fully offline
-- No servers: all processing happens on-device
-- History stays local: stored in localStorage, never transmitted
-- jsQR is self-hosted: lives on your server, not a CDN
+- 🚫 No analytics: zero tracking scripts
+- 🚫 No external requests: after initial load, the app is fully offline
+- 💾 No servers: all processing happens on-device
+- 🔒 History stays local: stored in localStorage, never transmitted
+- 📦 jsQR is self-hosted: lives on your server, not a CDN
+- 📦 qrcode-generator is self-hosted: lives on your server, not a CDN
 
 ## Architecture
 
@@ -114,9 +120,9 @@ app.js
 
 ## Settings
 
-- Save History: Default OFF. Toggle to enable or disable history recording.
-- Haptic Feedback: Default ON. Vibrate on successful scan.
-- Theme: Default Neutral. Choose from Blush, Neutral, Sage.
+- 🕐 Save History: Default OFF. Toggle to enable or disable history recording.
+- 📳 Haptic Feedback: Default ON. Vibrate on successful scan.
+- 🎨 Theme: Default Neutral. Choose from Neutral, Blush, Sage.
 
 ## Development
 
@@ -164,11 +170,12 @@ TextQR.MyModule = (function() {
 
 ## Browser Requirements
 
-- Camera (Scan): HTTPS plus getUserMedia support
-- Native QR Detection: BarcodeDetector API (iOS Safari 17+, Chrome 83+)
-- jsQR Fallback: Works on any browser with Canvas support
-- Web Share: navigator.share (iOS 12+, Android Chrome)
-- localStorage: Required for history and settings
+- 📷 Camera (Scan): HTTPS plus getUserMedia support
+- 🔍 Native QR Detection: BarcodeDetector API (iOS Safari 17+, Chrome 83+)
+- 🔄 jsQR Fallback: Works on any browser with Canvas support
+- 🔄 qrcode-generator: Works on any browser with Canvas support
+- 📤 Web Share: navigator.share (iOS 12+, Android Chrome)
+- 💾 localStorage: Required for history and settings
 
 ## Roadmap
 
