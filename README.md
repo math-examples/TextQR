@@ -29,7 +29,7 @@ textqr/
   js/
     lib/
       jsQR.min.js
-      qrcode.js
+      qrcode.min.js
     config.js
     generator.js
     history.js
@@ -45,7 +45,7 @@ textqr/
 
    cd textqr/js/lib/
    curl -O https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js
-   curl -O https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js
+   curl -O https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js
 
    Privacy note: Both libraries are downloaded once to your own server. After that, zero external requests are made.
 
