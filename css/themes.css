@@ -1,0 +1,44 @@
+/* ============ THEME VARIABLES ============ */
+:root {
+    /* NEUTRAL - Warm stone, minimalist, editorial */
+    --primary: #B8A89A;
+    --primary-light: #D4C5B9;
+    --primary-dark: #9A8A7C;
+    --secondary: #5C5C5C;
+    --bg: #F5F0EB;
+    --card: #FFFFFF;
+    --text: #2C2C2C;
+    --text-light: #8A7F75;
+    --success: #6B9E7A;
+    --danger: #C97A7A;
+    --shadow: 0 10px 40px rgba(184, 168, 154, 0.18);
+    --radius: 24px;
+}
+
+[data-theme="blush"] {
+    /* BLUSH - Pink, romantic, playful */
+    --primary: #FF6B9D;
+    --primary-light: #FFB5D0;
+    --primary-dark: #E8558A;
+    --secondary: #A78BFA;
+    --bg: #FFF5F8;
+    --text: #2D1B3D;
+    --text-light: #8B7A9E;
+    --success: #34D399;
+    --danger: #F87171;
+    --shadow: 0 10px 40px rgba(255, 107, 157, 0.15);
+}
+
+[data-theme="sage"] {
+    /* SAGE - Eucalyptus green, terracotta, earthy boho */
+    --primary: #7B9E87;
+    --primary-light: #B5CCBE;
+    --primary-dark: #5A7A66;
+    --secondary: #C28B6C;
+    --bg: #F0F4F1;
+    --text: #2E3A32;
+    --text-light: #7A8B80;
+    --success: #5C8A6B;
+    --danger: #D4A08C;
+    --shadow: 0 10px 40px rgba(123, 158, 135, 0.18);
+}
