@@ -12,40 +12,36 @@
 <link rel="stylesheet" href="css/components.css">
 </head>
 <body>
-
 <header>
-    <h1>TextQR</h1>
-    <p>Create & Scan QR Codes Beautifully</p>
-    <div class="privacy-badge">🔒 100% Private • No Data Leaves Your Device</div>
+<h1>TextQR</h1>
+<p>Create & Scan QR Codes Beautifully</p>
+<div class="privacy-badge">🔒 100% Private • No Data Leaves Your Device</div>
 </header>
-
 <div class="tabs">
-    <button class="tab-btn active" data-tab="generate">✨ Generate</button>
-    <button class="tab-btn" data-tab="scan">📷 Scan</button>
-    <button class="tab-btn" data-tab="history">🕐 History</button>
-    <button class="tab-btn" data-tab="settings">⚙️</button>
+<button class="tab-btn active" data-tab="generate">✨ Generate</button>
+<button class="tab-btn" data-tab="scan">📷 Scan</button>
+<button class="tab-btn" data-tab="history">🕐 History</button>
+<button class="tab-btn" data-tab="settings">⚙️</button>
 </div>
-
 <main>
-    <!-- Generate Tab -->
-    <div id="generate" class="tab-content active">
-        <div class="card">
-            <div class="card-title">
-                <span class="icon" style="background:rgba(184,168,154,0.15);">✨</span>
-                Create QR Code
-            </div>
-            <textarea id="textInput" rows="4" placeholder="Enter text, URL, or anything you want to turn into a QR code..."></textarea>
-            <button class="btn btn-primary" id="generateBtn">✨ Generate QR Code</button>
-        </div>
-        <div class="card qr-result" id="qrResultCard" style="display:none;">
-            <canvas id="qrCanvas"></canvas>
-            <div style="display:flex;gap:8px;">
-                <button class="btn btn-secondary" id="saveBtn">💾 Save</button>
-                <button class="btn btn-secondary" id="shareBtn">📤 Share</button>
-            </div>
-        </div>
-    </div>
-
+<!-- Generate Tab -->
+<div id="generate" class="tab-content active">
+<div class="card">
+<div class="card-title">
+<span class="icon" style="background:rgba(184,168,154,0.15);">✨</span>
+Create QR Code
+</div>
+<textarea id="textInput" rows="4" placeholder="Enter text, URL, or anything you want to turn into a QR code..."></textarea>
+<button class="btn btn-primary" id="generateBtn">✨ Generate QR Code</button>
+</div>
+<div class="card qr-result" id="qrResultCard" style="display:none;">
+<canvas id="qrCanvas"></canvas>
+<div style="display:flex;gap:8px;">
+<button class="btn btn-secondary" id="saveBtn">💾 Save</button>
+<button class="btn btn-secondary" id="shareBtn">📤 Share</button>
+</div>
+</div>
+</div>
 <!-- Scan Tab -->
 <div id="scan" class="tab-content">
 <div class="card">
@@ -53,13 +49,11 @@
 <span class="icon" style="background:rgba(123,158,135,0.15);">📷</span>
 Scan QR Code
 </div>
-
 <!-- NEW: Upload from gallery -->
 <div style="display:flex;gap:8px;margin-bottom:12px;">
 <button class="btn btn-secondary" id="uploadBtn" style="flex:1;">🖼 Upload Image</button>
 <input type="file" id="imageInput" accept="image/*" style="display:none;">
 </div>
-
 <div class="scanner-container" id="scannerContainer" style="display:none;">
 <video id="video" autoplay playsinline></video>
 <div class="scanner-overlay"></div>
@@ -77,104 +71,83 @@ Scan QR Code
 </div>
 </div>
 </div>
-            <div class="scanner-container" id="scannerContainer" style="display:none;">
-                <video id="video" autoplay playsinline></video>
-                <div class="scanner-overlay"></div>
-                <div class="scan-line"></div>
-            </div>
-            <button class="btn btn-primary" id="scanBtn">📷 Start Scanning</button>
-            <button class="btn btn-secondary" id="stopScanBtn" style="display:none;">⏹ Stop</button>
-            <div class="scan-result" id="scanResult">
-                <div style="font-size:12px;color:var(--success);font-weight:600;margin-bottom:8px;">✓ Detected</div>
-                <div id="scanResultText" style="font-size:14px;"></div>
-                <div style="display:flex;gap:8px;">
-                    <button class="btn btn-secondary" id="copyScanBtn" style="margin-top:12px;">📋 Copy</button>
-                    <button class="btn btn-secondary" id="openLinkBtn" style="display:none;margin-top:12px;">🔗 Open</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- History Tab -->
-    <div id="history" class="tab-content">
-        <div class="card">
-            <div class="card-title">
-                <span class="icon" style="background:rgba(107,158,122,0.15);">🕐</span>
-                History
-                <span id="historyCount" style="margin-left:auto;font-size:12px;color:var(--text-light);"></span>
-            </div>
-            <div class="segmented-control" id="historyFilter">
-                <button class="segment-btn active" data-filter="all">All</button>
-                <button class="segment-btn" data-filter="generate">Generated</button>
-                <button class="segment-btn" data-filter="scan">Scanned</button>
-            </div>
-            <div id="historyList"></div>
-            <button class="btn btn-secondary" id="clearHistoryBtn" style="display:none;">🗑 Clear All</button>
-        </div>
-    </div>
-
-    <!-- Settings Tab -->
-    <div id="settings" class="tab-content">
-        <div class="card">
-            <div class="card-title">
-                <span class="icon" style="background:rgba(184,168,154,0.15);">🎨</span>
-                Appearance
-            </div>
-            <div class="theme-selector">
-                <div class="theme-option theme-blush" data-theme="blush">
-                    <div class="theme-swatch"></div>
-                    Blush
-                </div>
-                <div class="theme-option theme-neutral active" data-theme="neutral">
-                    <div class="theme-swatch"></div>
-                    Neutral
-                </div>
-                <div class="theme-option theme-sage" data-theme="sage">
-                    <div class="theme-swatch"></div>
-                    Sage
-                </div>
-            </div>
-        </div>
-        <div class="card">
-            <div class="card-title">
-                <span class="icon" style="background:rgba(123,158,135,0.15);">⚙️</span>
-                Preferences
-            </div>
-            <div class="toggle-row">
-                <div class="toggle-label">
-                    <span>📝 Save History</span>
-                    <span>Keep a record of generated & scanned codes</span>
-                </div>
-                <label class="toggle">
-                    <input type="checkbox" id="historyToggle">
-                    <span class="toggle-slider"></span>
-                </label>
-            </div>
-            <div class="toggle-row">
-                <div class="toggle-label">
-                    <span>📳 Haptic Feedback</span>
-                    <span>Vibrate on successful scan</span>
-                </div>
-                <label class="toggle">
-                    <input type="checkbox" id="hapticToggle" checked>
-                    <span class="toggle-slider"></span>
-                </label>
-            </div>
-        </div>
-        <div class="card">
-            <div class="card-title">
-                <span class="icon" style="background:rgba(107,158,122,0.15);">🔒</span>
-                Privacy
-            </div>
-            <p style="font-size:13px;color:var(--text-light);line-height:1.6;">
-                TextQR processes everything on your device. No data is sent to any server. Your history is stored locally in your browser.
-            </p>
-        </div>
-    </div>
+<!-- History Tab -->
+<div id="history" class="tab-content">
+<div class="card">
+<div class="card-title">
+<span class="icon" style="background:rgba(107,158,122,0.15);">🕐</span>
+History
+<span id="historyCount" style="margin-left:auto;font-size:12px;color:var(--text-light);"></span>
+</div>
+<div class="segmented-control" id="historyFilter">
+<button class="segment-btn active" data-filter="all">All</button>
+<button class="segment-btn" data-filter="generate">Generated</button>
+<button class="segment-btn" data-filter="scan">Scanned</button>
+</div>
+<div id="historyList"></div>
+<button class="btn btn-secondary" id="clearHistoryBtn" style="display:none;">🗑 Clear All</button>
+</div>
+</div>
+<!-- Settings Tab -->
+<div id="settings" class="tab-content">
+<div class="card">
+<div class="card-title">
+<span class="icon" style="background:rgba(184,168,154,0.15);">🎨</span>
+Appearance
+</div>
+<div class="theme-selector">
+<div class="theme-option theme-blush" data-theme="blush">
+<div class="theme-swatch"></div>
+Blush
+</div>
+<div class="theme-option theme-neutral active" data-theme="neutral">
+<div class="theme-swatch"></div>
+Neutral
+</div>
+<div class="theme-option theme-sage" data-theme="sage">
+<div class="theme-swatch"></div>
+Sage
+</div>
+</div>
+</div>
+<div class="card">
+<div class="card-title">
+<span class="icon" style="background:rgba(123,158,135,0.15);">⚙️</span>
+Preferences
+</div>
+<div class="toggle-row">
+<div class="toggle-label">
+<span>📝 Save History</span>
+<span>Keep a record of generated & scanned codes</span>
+</div>
+<label class="toggle">
+<input type="checkbox" id="historyToggle">
+<span class="toggle-slider"></span>
+</label>
+</div>
+<div class="toggle-row">
+<div class="toggle-label">
+<span>📳 Haptic Feedback</span>
+<span>Vibrate on successful scan</span>
+</div>
+<label class="toggle">
+<input type="checkbox" id="hapticToggle" checked>
+<span class="toggle-slider"></span>
+</label>
+</div>
+</div>
+<div class="card">
+<div class="card-title">
+<span class="icon" style="background:rgba(107,158,122,0.15);">🔒</span>
+Privacy
+</div>
+<p style="font-size:13px;color:var(--text-light);line-height:1.6;">
+TextQR processes everything on your device. No data is sent to any server. Your history is stored locally in your browser.
+</p>
+</div>
+</div>
 </main>
-
 <div class="toast" id="toast"></div>
-
 <!-- Scripts loaded in dependency order, no ESM -->
 <script src="js/config.js"></script>
 <script src="js/ui.js"></script>
