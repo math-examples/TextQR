@@ -1,44 +1,103 @@
-/* ============ THEME VARIABLES ============ */
 :root {
-    /* NEUTRAL - Warm stone, minimalist, editorial */
-    --primary: #B8A89A;
-    --primary-light: #D4C5B9;
-    --primary-dark: #9A8A7C;
-    --secondary: #5C5C5C;
-    --bg: #F5F0EB;
-    --card: #FFFFFF;
-    --text: #2C2C2C;
-    --text-light: #8A7F75;
-    --success: #6B9E7A;
-    --danger: #C97A7A;
-    --shadow: 0 10px 40px rgba(184, 168, 154, 0.18);
-    --radius: 24px;
+  --primary: #B8A89A;
+  --primary-dark: #A09080;
+  --secondary: #7B9E87;
+  --success: #6B9E7A;
+  --bg: #F5F3F0;
+  --card: #FFFFFF;
+  --text: #2C2C2C;
+  --text-light: #8E8E8E;
+  --shadow: rgba(184, 168, 154, 0.2);
+  --radius: 20px;
 }
 
+/* ============ BLUSH ============ */
 [data-theme="blush"] {
-    /* BLUSH - Pink, romantic, playful */
-    --primary: #FF6B9D;
-    --primary-light: #FFB5D0;
-    --primary-dark: #E8558A;
-    --secondary: #A78BFA;
-    --bg: #FFF5F8;
-    --text: #2D1B3D;
-    --text-light: #8B7A9E;
-    --success: #34D399;
-    --danger: #F87171;
-    --shadow: 0 10px 40px rgba(255, 107, 157, 0.15);
+  --primary: #FF6B9D;
+  --primary-dark: #E8558A;
+  --secondary: #A78BFA;
+  --success: #6B9E7A;
+  --bg: #FFF5F8;
+  --card: #FFFFFF;
+  --text: #2C2C2C;
+  --text-light: #8E8E8E;
+  --shadow: rgba(255, 107, 157, 0.2);
 }
 
+/* ============ NEUTRAL ============ */
+[data-theme="neutral"] {
+  --primary: #B8A89A;
+  --primary-dark: #A09080;
+  --secondary: #7B9E87;
+  --success: #6B9E7A;
+  --bg: #F5F3F0;
+  --card: #FFFFFF;
+  --text: #2C2C2C;
+  --text-light: #8E8E8E;
+  --shadow: rgba(184, 168, 154, 0.2);
+}
+
+/* ============ SAGE ============ */
 [data-theme="sage"] {
-    /* SAGE - Eucalyptus green, terracotta, earthy boho */
-    --primary: #7B9E87;
-    --primary-light: #B5CCBE;
-    --primary-dark: #5A7A66;
-    --secondary: #C28B6C;
-    --bg: #F0F4F1;
-    --text: #2E3A32;
-    --text-light: #7A8B80;
-    --success: #5C8A6B;
-    --danger: #D4A08C;
-    --shadow: 0 10px 40px rgba(123, 158, 135, 0.18);
+  --primary: #7B9E87;
+  --primary-dark: #6A8B75;
+  --secondary: #C28B6C;
+  --success: #6B9E7A;
+  --bg: #F2F4F1;
+  --card: #FFFFFF;
+  --text: #2C2C2C;
+  --text-light: #8E8E8E;
+  --shadow: rgba(123, 158, 135, 0.2);
+}
+
+/* ============ LAVENDER ============ */
+[data-theme="lavender"] {
+  --primary: #A8A4CE;
+  --primary-dark: #9590B8;
+  --secondary: #C9B6D9;
+  --success: #6B9E7A;
+  --bg: #F6F5FA;
+  --card: #FFFFFF;
+  --text: #2C2C2C;
+  --text-light: #8E8E8E;
+  --shadow: rgba(168, 164, 206, 0.2);
+}
+
+/* ============ PEACH ============ */
+[data-theme="peach"] {
+  --primary: #FFBFA8;
+  --primary-dark: #E5A890;
+  --secondary: #FFD6C9;
+  --success: #6B9E7A;
+  --bg: #FFF8F5;
+  --card: #FFFFFF;
+  --text: #2C2C2C;
+  --text-light: #8E8E8E;
+  --shadow: rgba(255, 191, 168, 0.2);
+}
+
+/* ============ MAUVE ============ */
+[data-theme="mauve"] {
+  --primary: #C9A9B4;
+  --primary-dark: #B3909C;
+  --secondary: #E0C8D0;
+  --success: #6B9E7A;
+  --bg: #F9F5F7;
+  --card: #FFFFFF;
+  --text: #2C2C2C;
+  --text-light: #8E8E8E;
+  --shadow: rgba(201, 169, 180, 0.2);
+}
+
+/* ============ ROSE GOLD ============ */
+[data-theme="rosegold"] {
+  --primary: #B76E79;
+  --primary-dark: #A55D68;
+  --secondary: #C0A9B0;
+  --success: #6B9E7A;
+  --bg: #FBF7F8;
+  --card: #FFFFFF;
+  --text: #2C2C2C;
+  --text-light: #8E8E8E;
+  --shadow: rgba(183, 110, 121, 0.2);
 }
