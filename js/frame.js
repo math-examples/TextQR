@@ -3,7 +3,7 @@ TextQR.Frame = (function() {
         var opts = {
             bgColor: getComputedStyle(document.body).getPropertyValue('--card').trim() || '#FFFFFF',
             accentColor: getComputedStyle(document.body).getPropertyValue('--primary').trim() || '#B8A89A',
-            label: 'Scan me ↗'
+            label: TextQR.I18n ? TextQR.I18n.t('frame_label') : 'Scan me ↗'
         };
         
         var size = canvas.width;

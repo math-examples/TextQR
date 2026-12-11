@@ -1,146 +1,205 @@
-/* ===== js/logo.js ===== */
-/* ============ LOGO SLOT MODULE ============ */
+/* ============ LOGO MODULE ============ */
 var TextQR = TextQR || {};
 TextQR.Logo = (function() {
+function hexToRgba(hex, alpha) {
+    hex = hex.replace('#', '');
+    if (hex.length === 3) hex = hex.split('').map(function(c) { return c + c; }).join('');
+    var r = parseInt(hex.substring(0, 2), 16);
+    var g = parseInt(hex.substring(2, 4), 16);
+    var b = parseInt(hex.substring(4, 6), 16);
+    return 'rgba(' + r + ', ' + g + ', ' + b + ', ' + alpha + ')';
+}
 
-  var PRESETS = {
-    none: null,
-    heart: '❤️',
-    star: '⭐',
-    sparkle: '✨',
-    link: '🔗',
-    camera: '📷'
-  };
-
-  var currentLogo = 'none';
-  var customImage = null;
-
-  function setLogo(type, image) {
-    currentLogo = type;
-    if (type === 'custom' && image) customImage = image;
-  }
-
-  function getLogo() {
-    return { type: currentLogo, image: customImage };
-  }
-
-  function applyLogo(canvas, options) {
-    options = options || {};
-    var type = options.type || currentLogo;
-    if (type === 'none') return;
-
+function drawTextLogo(canvas, text, opts) {
     var ctx = canvas.getContext('2d');
-    var size = canvas.width;
-    var logoRatio = 0.22;
-    var bgSize = Math.round(size * logoRatio);
-    var iconSize = Math.round(bgSize * 0.6);
-    var x = Math.round((size - bgSize) / 2);
-    var y = Math.round((size - bgSize) / 2);
-
-    ctx.save();
-    ctx.fillStyle = '#FFFFFF';
-    ctx.imageSmoothingEnabled = true;
-    var radius = Math.round(bgSize * 0.22);
-    ctx.beginPath();
-    if (typeof ctx.roundRect === 'function') {
-      ctx.roundRect(x, y, bgSize, bgSize, radius);
-    } else {
-      ctx.moveTo(x + radius, y);
-      ctx.lineTo(x + bgSize - radius, y);
-      ctx.arcTo(x + bgSize, y, x + bgSize, y + radius, radius);
-      ctx.lineTo(x + bgSize, y + bgSize - radius);
-      ctx.arcTo(x + bgSize, y + bgSize, x + bgSize - radius, y + bgSize, radius);
-      ctx.lineTo(x + radius, y + bgSize);
-      ctx.arcTo(x, y + bgSize, x, y + bgSize - radius, radius);
-      ctx.lineTo(x, y + radius);
-      ctx.arcTo(x, y, x + radius, y, radius);
+    var centerX = canvas.width / 2;
+    var centerY = canvas.height / 2;
+    var lines = text.split('\n');
+    
+    // 🔥 STEP 1: Measure text to determine required plate size
+    var testFontSize = Math.floor(canvas.width * 0.08);
+    ctx.font = testFontSize + 'px -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif';
+    var maxLineWidth = 0;
+    for (var i = 0; i < lines.length; i++) {
+        var w = ctx.measureText(lines[i]).width;
+        if (w > maxLineWidth) maxLineWidth = w;
     }
-    ctx.closePath();
+    
+    // Plate padding
+    var platePaddingX = Math.floor(canvas.width * 0.04);
+    var platePaddingY = Math.floor(canvas.width * 0.03);
+    var lineHeight = testFontSize * 1.4;
+    var plateWidth = maxLineWidth + platePaddingX * 2;
+    var plateHeight = lines.length * lineHeight + platePaddingY * 2;
+    
+    // Minimum plate size so single emoji/short text still looks good
+    var minSize = Math.floor(canvas.width * 0.15);
+    if (plateWidth < minSize) plateWidth = minSize;
+    if (plateHeight < minSize) plateHeight = minSize;
+    
+    // 🔥 DYNAMIC CAP: stricter for more lines → keeps QR scannable
+    // 1-2 lines: 38%, 3 lines: 32%, 4+ lines: 26%
+    var maxPlateRatio = lines.length <= 2 ? 0.38 : (lines.length === 3 ? 0.32 : 0.26);
+    var maxPlate = Math.floor(canvas.width * maxPlateRatio);
+    if (plateWidth > maxPlate) plateWidth = maxPlate;
+    if (plateHeight > maxPlate) plateHeight = maxPlate;
+    
+    // 🔥 STEP 2: Draw rounded rectangle plate (squircle) centered
+    var themePrimary = getComputedStyle(document.documentElement).getPropertyValue('--primary').trim() || '#B8A89A';
+    var themeBg = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || '#FFFFFF';
+    ctx.save();
+    ctx.shadowColor = 'rgba(0,0,0,0.08)';
+    ctx.shadowBlur = 12;
+    ctx.shadowOffsetY = 4;
+    var grd = ctx.createLinearGradient(centerX - plateWidth/2, centerY - plateHeight/2, centerX + plateWidth/2, centerY + plateHeight/2);
+    grd.addColorStop(0, '#FFFFFF');
+    grd.addColorStop(1, themeBg);
+    ctx.fillStyle = grd;
+    var r = Math.min(plateWidth, plateHeight) * 0.2;
+    var x = centerX - plateWidth/2;
+    var y = centerY - plateHeight/2;
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + plateWidth - r, y);
+    ctx.quadraticCurveTo(x + plateWidth, y, x + plateWidth, y + r);
+    ctx.lineTo(x + plateWidth, y + plateHeight - r);
+    ctx.quadraticCurveTo(x + plateWidth, y + plateHeight, x + plateWidth - r, y + plateHeight);
+    ctx.lineTo(x + r, y + plateHeight);
+    ctx.quadraticCurveTo(x, y + plateHeight, x, y + plateHeight - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
     ctx.fill();
-
-    if (type === 'custom' && customImage) {
-      var imgSize = Math.round(bgSize * 0.78);
-      var imgX = Math.round((size - imgSize) / 2);
-      var imgY = Math.round((size - imgSize) / 2);
-      ctx.save();
-      ctx.beginPath();
-      if (typeof ctx.roundRect === 'function') {
-        ctx.roundRect(imgX, imgY, imgSize, imgSize, Math.round(imgSize * 0.18));
-      } else {
-        ctx.arc(imgX + imgSize/2, imgY + imgSize/2, imgSize/2, 0, Math.PI*2);
-      }
-      ctx.closePath();
-      ctx.clip();
-      ctx.drawImage(customImage, imgX, imgY, imgSize, imgSize);
-      ctx.restore();
-    } else {
-      var emoji = PRESETS[type];
-      if (emoji) {
-        ctx.font = iconSize + 'px -apple-system, "SF Pro Display", "SF Pro Text", system-ui, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(emoji, size / 2, size / 2 + Math.round(iconSize * 0.05));
-      }
+    ctx.shadowColor = 'transparent';
+    ctx.strokeStyle = themePrimary;
+    ctx.globalAlpha = 0.3;
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.globalAlpha = 1.0;
+    
+    // 🔥 STEP 3: Draw text, sized to fit the plate
+    ctx.fillStyle = opts.textColor || themePrimary;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    var maxWidth = plateWidth - platePaddingX * 2;
+    var fontSize = testFontSize;
+    ctx.font = fontSize + 'px -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif';
+    // Shrink font to fit plate width (use smallest needed across all lines)
+    for (var i = 0; i < lines.length; i++) {
+        while (ctx.measureText(lines[i]).width > maxWidth && fontSize > 12) {
+            fontSize--;
+            ctx.font = fontSize + 'px -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif';
+        }
+    }
+    lineHeight = fontSize * 1.3;
+    var totalHeight = lines.length * lineHeight;
+    var startY = centerY - totalHeight / 2 + lineHeight / 2;
+    for (var j = 0; j < lines.length; j++) {
+        var isEmoji = /[\uD800-\uDBFF][\uDC00-\uDFFF]/.test(lines[j]);
+        var yOffset = startY + j * lineHeight + (isEmoji ? fontSize * 0.05 : 0);
+        ctx.fillText(lines[j], centerX, yOffset);
     }
     ctx.restore();
-  }
+}
 
-  function initLogoPicker() {
-    var logoRow = document.getElementById('logoRow');
-    if (!logoRow) return;
-
-    var uploadInput = document.getElementById('logoUpload');
-    if (!uploadInput) {
-      uploadInput = document.createElement('input');
-      uploadInput.type = 'file';
-      uploadInput.id = 'logoUpload';
-      uploadInput.accept = 'image/*';
-      uploadInput.style.display = 'none';
-      logoRow.parentElement.appendChild(uploadInput);
-    }
-
-    logoRow.querySelectorAll('.logo-option').forEach(function(option) {
-      option.addEventListener('click', function() {
-        var logoType = this.getAttribute('data-logo');
-        if (logoType === 'upload') {
-          uploadInput.click();
+function drawImageLogo(canvas, imgData, opts) {
+    return new Promise(function(resolve, reject) {
+        var ctx = canvas.getContext('2d');
+        var center = canvas.width / 2;
+        var bgRadius = opts.bgRadius || Math.floor(canvas.width * 0.15);
+        var logoSize = opts.logoSize || Math.floor(canvas.width * 0.20);
+        var themePrimary = getComputedStyle(document.documentElement).getPropertyValue('--primary').trim() || '#B8A89A';
+        var themeBg = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || '#FFFFFF';
+        ctx.save();
+        ctx.shadowColor = 'rgba(0,0,0,0.08)';
+        ctx.shadowBlur = 12;
+        ctx.shadowOffsetY = 4;
+        var grd = ctx.createLinearGradient(center - bgRadius, center - bgRadius, center + bgRadius, center + bgRadius);
+        grd.addColorStop(0, '#FFFFFF');
+        grd.addColorStop(1, themeBg);
+        ctx.fillStyle = grd;
+        var r = bgRadius * 0.35;
+        ctx.beginPath();
+        if (opts.shape === 'circle') {
+            ctx.arc(center, center, bgRadius, 0, Math.PI * 2);
         } else {
-          logoRow.querySelectorAll('.logo-option').forEach(function(o) { o.classList.remove('active'); });
-          this.classList.add('active');
-          setLogo(logoType);
-          var text = document.getElementById('textInput').value.trim();
-          if (text && TextQR.Generator && TextQR.Generator.generate) {
-            TextQR.Generator.generate();
-          }
+            ctx.moveTo(center - bgRadius + r, center - bgRadius);
+            ctx.lineTo(center + bgRadius - r, center - bgRadius);
+            ctx.quadraticCurveTo(center + bgRadius, center - bgRadius, center + bgRadius, center - bgRadius + r);
+            ctx.lineTo(center + bgRadius, center + bgRadius - r);
+            ctx.quadraticCurveTo(center + bgRadius, center + bgRadius, center + bgRadius - r, center + bgRadius);
+            ctx.lineTo(center - bgRadius + r, center + bgRadius);
+            ctx.quadraticCurveTo(center - bgRadius, center + bgRadius, center - bgRadius, center + bgRadius - r);
+            ctx.lineTo(center - bgRadius, center - bgRadius + r);
+            ctx.quadraticCurveTo(center - bgRadius, center - bgRadius, center - bgRadius + r, center - bgRadius);
         }
-      });
-    });
-
-    uploadInput.addEventListener('change', function(e) {
-      var file = e.target.files[0];
-      if (!file) return;
-      var reader = new FileReader();
-      reader.onload = function(ev) {
+        ctx.fill();
+        ctx.shadowColor = 'transparent';
+        ctx.strokeStyle = themePrimary;
+        ctx.globalAlpha = 0.3;
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.globalAlpha = 1.0;
+        ctx.restore();
+        
         var img = new Image();
         img.onload = function() {
-          logoRow.querySelectorAll('.logo-option').forEach(function(o) { o.classList.remove('active'); });
-          logoRow.querySelector('.logo-option[data-logo="upload"]').classList.add('active');
-          setLogo('custom', img);
-          var text = document.getElementById('textInput').value.trim();
-          if (text && TextQR.Generator && TextQR.Generator.generate) {
-            TextQR.Generator.generate();
-          }
+            ctx.save();
+            var pad = 4;
+            var clipR = opts.shape === 'circle' ? bgRadius - pad : (bgRadius - pad) * 0.35;
+            ctx.beginPath();
+            if (opts.shape === 'circle') {
+                ctx.arc(center, center, bgRadius - pad, 0, Math.PI * 2);
+            } else {
+                var x2 = center - bgRadius + pad, y2 = center - bgRadius + pad;
+                var w2 = (bgRadius - pad) * 2;
+                var cr = clipR;
+                ctx.moveTo(x2 + cr, y2);
+                ctx.lineTo(x2 + w2 - cr, y2);
+                ctx.quadraticCurveTo(x2 + w2, y2, x2 + w2, y2 + cr);
+                ctx.lineTo(x2 + w2, y2 + w2 - cr);
+                ctx.quadraticCurveTo(x2 + w2, y2 + w2, x2 + w2 - cr, y2 + w2);
+                ctx.lineTo(x2 + cr, y2 + w2);
+                ctx.quadraticCurveTo(x2, y2 + w2, x2, y2 + w2 - cr);
+                ctx.lineTo(x2, y2 + cr);
+                ctx.quadraticCurveTo(x2, y2, x2 + cr, y2);
+            }
+            ctx.clip();
+            var imgAspect = img.width / img.height;
+            var targetSize = (bgRadius - pad) * 2;
+            var drawW, drawH, drawX, drawY;
+            if (imgAspect > 1) { drawH = targetSize; drawW = drawH * imgAspect; }
+            else { drawW = targetSize; drawH = drawW / imgAspect; }
+            drawX = center - drawW / 2; drawY = center - drawH / 2;
+            ctx.drawImage(img, drawX, drawY, drawW, drawH);
+            ctx.restore();
+            resolve();
         };
-        img.src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
+        img.onerror = function() { reject(new Error('Failed to load image')); };
+        img.src = imgData;
     });
-  }
+}
 
-  return {
-    applyLogo: applyLogo,
-    setLogo: setLogo,
-    getLogo: getLogo,
-    initLogoPicker: initLogoPicker
-  };
+function apply(canvas) {
+    return new Promise(function(resolve) {
+        var logoType = TextQR.Config.get('logoType') || 'none';
+        var themePrimary = getComputedStyle(document.documentElement).getPropertyValue('--primary').trim() || '#B8A89A';
+        if (logoType === 'text') {
+            var text = TextQR.Config.get('logoText') || '✨';
+            drawTextLogo(canvas, text, { textColor: themePrimary });
+            resolve();
+        } else if (logoType === 'image') {
+            var imgData = TextQR.Config.get('logoImage');
+            if (!imgData) { resolve(); return; }
+            drawImageLogo(canvas, imgData, {
+                logoSize: TextQR.Config.get('logoSize') || Math.floor(canvas.width * 0.20),
+                bgRadius: TextQR.Config.get('logoBgRadius') || Math.floor(canvas.width * 0.15),
+                shape: TextQR.Config.get('logoShape') || 'circle'
+            }).then(resolve).catch(function() { resolve(); });
+        } else {
+            resolve();
+        }
+    });
+}
+
+return { apply: apply, drawTextLogo: drawTextLogo, drawImageLogo: drawImageLogo };
 })();

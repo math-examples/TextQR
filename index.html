@@ -32,52 +32,48 @@
 Create QR Code
 </div>
 <textarea id="textInput" rows="4" placeholder="Enter text, URL, or anything you want to turn into a QR code..."></textarea>
+<!-- Logo Options -->
+<div class="logo-section">
+<label class="section-label">Center Logo</label>
+<div class="logo-type-segment">
+<button class="segment-btn active" data-logo-type="none">None</button>
+<button class="segment-btn" data-logo-type="text">Text</button>
+<button class="segment-btn" data-logo-type="image">Image</button>
+</div>
+<!-- Text Logo Input -->
+<div class="logo-text-options" id="logoTextOptions" style="display:none;">
+<textarea id="logoTextInput" class="logo-text-input" placeholder="Enter text or emoji (use ↵ for new line)" rows="2" style="resize:vertical;min-height:44px;font-size:16px;line-height:1.4;">✨</textarea>
+<div class="logo-text-hint">Max 4 characters (emoji works great!)</div>
+</div>
+<!-- Image Logo Upload -->
+<div class="logo-image-options" id="logoImageOptions" style="display:none;">
+<label for="logoImageUpload" class="logo-upload-btn">
+📁 Choose Image
+</label>
+<input type="file" id="logoImageUpload" accept="image/*" style="display:none;">
+<div class="logo-image-preview" id="logoImagePreview"></div>
+<div class="logo-shape-row">
+<span class="logo-shape-label">Shape:</span>
+<button class="segment-btn active" data-logo-shape="circle">Circle</button>
+<button class="segment-btn" data-logo-shape="rounded-square">Square</button>
+</div>
+</div>
+</div>
 <div class="segment-control" id="stylePicker" role="group" aria-label="QR Style">
 <button class="segment-btn active" data-style="soft">Soft</button>
 <button class="segment-btn" data-style="classic">Classic</button>
 <button class="segment-btn" data-style="dots">Dots</button>
 <button class="segment-btn" data-style="classy">Classy</button>
 </div>
-<!-- Logo picker row -->
-<!-- Logo picker — elegant horizontal scroll -->
-<div class="logo-picker-wrap">
-  <div class="logo-picker-label">Center Logo</div>
-  <div class="logo-scroll" id="logoRow">
-    <div class="logo-option active" data-logo="none">
-      <div class="logo-icon">✕</div>
-      <div class="logo-name">None</div>
-    </div>
-    <div class="logo-option" data-logo="heart">
-      <div class="logo-icon">❤️</div>
-      <div class="logo-name">Heart</div>
-    </div>
-    <div class="logo-option" data-logo="star">
-      <div class="logo-icon">⭐</div>
-      <div class="logo-name">Star</div>
-    </div>
-    <div class="logo-option" data-logo="sparkle">
-      <div class="logo-icon">✨</div>
-      <div class="logo-name">Sparkle</div>
-    </div>
-    <div class="logo-option" data-logo="link">
-      <div class="logo-icon">🔗</div>
-      <div class="logo-name">Link</div>
-    </div>
-    <div class="logo-option" data-logo="upload">
-      <div class="logo-icon">📷</div>
-      <div class="logo-name">Photo</div>
-    </div>
-  </div>
-</div>
 <div class="toggle-row">
-  <div class="toggle-label">
-    <span>🖼 Frame & Label</span>
-    <span>Add a decorative frame for sharing</span>
-  </div>
-  <label class="toggle">
-    <input type="checkbox" id="toggleFrame">
-    <span class="toggle-slider"></span>
-  </label>
+<div class="toggle-label">
+<span>🖼 Frame & Label</span>
+<span>Add a decorative frame for sharing</span>
+</div>
+<label class="toggle">
+<input type="checkbox" id="toggleFrame">
+<span class="toggle-slider"></span>
+</label>
 </div>
 <button class="btn btn-primary" id="generateBtn">✨ Generate QR Code</button>
 </div>
@@ -138,17 +134,27 @@ History
 <div id="settings" class="tab-content">
 <div class="card">
 <div class="card-title">
+<span class="icon" style="background:rgba(184,168,154,0.15);">🌐</span>
+Language
+</div>
+<div class="segmented-control" id="languageSelector">
+<button class="segment-btn active" data-lang="en" data-i18n-lang="lang_en">English</button>
+<button class="segment-btn" data-lang="zh" data-i18n-lang="lang_zh">中文</button>
+</div>
+</div>
+<div class="card">
+<div class="card-title">
 <span class="icon" style="background:rgba(184,168,154,0.15);">🎨</span>
 Appearance
 </div>
 <div class="theme-selector">
-<div class="theme-option theme-blush" data-theme="blush"><div class="theme-swatch"></div>Blush</div>
-<div class="theme-option theme-peach" data-theme="peach"><div class="theme-swatch"></div>Peach</div>
-<div class="theme-option theme-mauve" data-theme="mauve"><div class="theme-swatch"></div>Mauve</div>
-<div class="theme-option theme-lavender" data-theme="lavender"><div class="theme-swatch"></div>Lavender</div>
-<div class="theme-option theme-sage" data-theme="sage"><div class="theme-swatch"></div>Sage</div>
-<div class="theme-option theme-rosegold" data-theme="rosegold"><div class="theme-swatch"></div>Rose Gold</div>
-<div class="theme-option theme-neutral active" data-theme="neutral"><div class="theme-swatch"></div>Neutral</div>
+<div class="theme-option theme-blush" data-theme="blush"><div class="theme-swatch"></div><span data-i18n-theme="theme_blush">Blush</span></div>
+<div class="theme-option theme-peach" data-theme="peach"><div class="theme-swatch"></div><span data-i18n-theme="theme_peach">Peach</span></div>
+<div class="theme-option theme-mauve" data-theme="mauve"><div class="theme-swatch"></div><span data-i18n-theme="theme_mauve">Mauve</span></div>
+<div class="theme-option theme-lavender" data-theme="lavender"><div class="theme-swatch"></div><span data-i18n-theme="theme_lavender">Lavender</span></div>
+<div class="theme-option theme-sage" data-theme="sage"><div class="theme-swatch"></div><span data-i18n-theme="theme_sage">Sage</span></div>
+<div class="theme-option theme-rosegold" data-theme="rosegold"><div class="theme-swatch"></div><span data-i18n-theme="theme_rosegold">Rose Gold</span></div>
+<div class="theme-option theme-neutral active" data-theme="neutral"><div class="theme-swatch"></div><span data-i18n-theme="theme_neutral">Neutral</span></div>
 </div>
 </div>
 <div class="card">
@@ -188,14 +194,36 @@ TextQR processes everything on your device. No data is sent to any server. Your 
 </div>
 </div>
 </main>
+<!-- History View Modal (Bottom Sheet) -->
+<div class="modal-backdrop" id="historyModalBackdrop"></div>
+<div class="history-modal" id="historyModal">
+<div class="modal-handle"></div>
+<div class="modal-header">
+<div class="modal-header-left">
+<span class="modal-type-badge" id="modalTypeBadge">Text</span>
+<span class="modal-time" id="modalTime">Just now</span>
+</div>
+<button class="modal-close-btn" id="modalCloseBtn" aria-label="Close">✕</button>
+</div>
+<div class="modal-content" id="modalContent"></div>
+<div class="modal-meta">
+<span id="modalCharCount">0 characters</span>
+<span id="modalLinkIndicator" style="display:none;">🔗 Link</span>
+</div>
+<div class="modal-actions">
+<button class="btn btn-secondary" id="modalCloseBtn2">Close</button>
+<button class="btn btn-primary" id="modalCopyBtn">📋 Copy</button>
+</div>
+</div>
 <div class="toast" id="toast"></div>
+<script src="js/i18n.js"></script>
 <script src="js/config.js"></script>
 <script src="js/ui.js"></script>
 <script src="js/lib/qrcode.min.js"></script>
 <script src="js/lib/jsQR.min.js"></script>
 <script src="js/verify.js"></script>
 <script src="js/frame.js"></script>
-<script src="js/sparkle.js"></script><!-- NEW -->
+<script src="js/sparkle.js"></script>
 <script src="js/logo.js"></script>
 <script src="js/generator.js"></script>
 <script src="js/scanner.js"></script>

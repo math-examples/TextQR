@@ -1,35 +1,60 @@
-/* ============ CONFIG MODULE ============ */
+/* ===== js/config.js ===== */
 var TextQR = TextQR || {};
-
 TextQR.Config = (function() {
-    var defaults = {
-        theme: 'neutral',
-        historyEnabled: false,
-        hapticEnabled: true,
-        historyFilter: 'all',
-        maxHistory: 50
-    };
-
-    function get(key) {
-        var val = localStorage.getItem('textqr_' + key);
-        if (val === null) return defaults[key];
-        if (val === 'true') return true;
-        if (val === 'false') return false;
-        return val;
-    }
-
-    function set(key, val) {
-        localStorage.setItem('textqr_' + key, val);
-    }
-
-    function getHistory() {
-        try { return JSON.parse(localStorage.getItem('textqr_history_data') || '[]'); }
-        catch(e) { return []; }
-    }
-
-    function setHistory(data) {
-        localStorage.setItem('textqr_history_data', JSON.stringify(data.slice(0, defaults.maxHistory)));
-    }
-
-    return { get: get, set: set, getHistory: getHistory, setHistory: setHistory, defaults: defaults };
+var defaults = {
+theme: 'neutral',
+historyEnabled: true,
+hapticEnabled: true,
+maxHistory: 50,
+logoType: 'none',
+logoText: '✨',
+logoImage: null,
+logoShape: 'circle',
+language: 'en'
+};
+function get(key) {
+try { return localStorage.getItem('textqr_' + key); }
+catch(e) { return null; }
+}
+function set(key, value) {
+try { localStorage.setItem('textqr_' + key, value); }
+catch(e) { console.warn('[TextQR] Failed to save to localStorage:', e); }
+}
+function getTheme() { return get('theme') || defaults.theme; }
+function getBool(key) {
+var v = get(key);
+if (v === null) return defaults[key];
+return v === 'true';
+}
+function getJSON(key) {
+try { var v = get(key); return v ? JSON.parse(v) : defaults[key]; }
+catch(e) { return defaults[key]; }
+}
+function setJSON(key, value) {
+try { set(key, JSON.stringify(value)); }
+catch(e) { console.warn('[TextQR] Failed to save JSON to localStorage:', e); }
+}
+function getHistory() { return getJSON('history_data') || []; }
+function setHistory(data) { setJSON('history_data', data.slice(0, defaults.maxHistory)); }
+return {
+defaults: defaults,
+get: function(key) {
+if (key === 'theme') return getTheme();
+if (key === 'historyEnabled') return getBool('historyEnabled');
+if (key === 'hapticEnabled') return getBool('hapticEnabled');
+if (key === 'history') return getHistory();
+if (key === 'language') return get('language') || defaults.language;
+// For logo/image (stored as strings, not JSON)
+if (key === 'logoImage') return get('logoImage');
+// For everything else try get, fallback to defaults
+var v = get(key);
+return v !== null ? v : defaults[key];
+},
+set: function(key, value) {
+if (key === 'history') { setHistory(value); }
+else { set(key, value); }
+},
+getHistory: getHistory,
+setHistory: setHistory
+};
 })();
