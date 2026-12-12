@@ -27,9 +27,11 @@
 <!-- Generate Tab -->
 <div id="generate" class="tab-content active">
 <div class="card">
-<div class="card-title">
-<span class="icon" style="background:rgba(184,168,154,0.15);">✨</span>
-Create QR Code
+<div class="card-title-container">
+  <div class="card-title">
+    <span class="icon" style="background:rgba(184,168,154,0.15);">✨</span>
+    <span class="card-title-text">Create QR Code</span>
+  </div>
 </div>
 <textarea id="textInput" rows="4" placeholder="Enter text, URL, or anything you want to turn into a QR code..."></textarea>
 <!-- Logo Options -->
@@ -43,7 +45,8 @@ Create QR Code
 <!-- Text Logo Input -->
 <div class="logo-text-options" id="logoTextOptions" style="display:none;">
 <textarea id="logoTextInput" class="logo-text-input" placeholder="Enter text or emoji (use ↵ for new line)" rows="2" style="resize:vertical;min-height:44px;font-size:16px;line-height:1.4;">✨</textarea>
-<div class="logo-text-hint">Max 4 characters (emoji works great!)</div>
+<!-- NEW -->
+<div class="logo-text-hint" data-i18n-key="logo_text_hint"></div>
 </div>
 <!-- Image Logo Upload -->
 <div class="logo-image-options" id="logoImageOptions" style="display:none;">
@@ -92,10 +95,11 @@ Create QR Code
 <span class="icon" style="background:rgba(123,158,135,0.15);">📷</span>
 Scan QR Code
 </div>
-<div style="display:flex;gap:8px;margin-bottom:12px;">
-<button class="btn btn-secondary" id="uploadBtn" style="flex:1;">🖼 Upload Image</button>
+<button class="upload-image-btn" id="uploadBtn">
+  <span class="upload-icon">🖼</span>
+  <span data-i18n-key="upload_image">Upload Image to Scan</span>
+</button>
 <input type="file" id="imageInput" accept="image/*" style="display:none;">
-</div>
 <div class="scanner-container" id="scannerContainer" style="display:none;">
 <video id="video" autoplay playsinline></video>
 <div class="scanner-overlay"></div>
@@ -127,7 +131,13 @@ History
 <button class="segment-btn" data-filter="scan">Scanned</button>
 </div>
 <div id="historyList"></div>
-<button class="btn btn-secondary" id="clearHistoryBtn" style="display:none;">🗑 Clear All</button>
+<!-- ✅ NEW: History Actions Row -->
+<div class="history-actions" id="historyActions" style="display:none;">
+  <button class="btn btn-secondary history-action-btn" id="exportHistoryBtn" title="Export">📤</button>
+  <button class="btn btn-secondary history-action-btn" id="importHistoryBtn" title="Import">📥</button>
+  <button class="btn btn-secondary history-action-btn" id="clearHistoryBtn" title="Clear">🗑</button>
+</div>
+<input type="file" id="importHistoryInput" accept=".json" style="display:none;">
 </div>
 </div>
 <!-- Settings Tab -->
@@ -185,10 +195,22 @@ Preferences
 </div>
 <div class="card">
 <div class="card-title">
+<span class="icon" style="background:rgba(255,59,48,0.15);">🗑️</span>
+<span class="card-title-text" data-i18n-key="reset_data_title">Data & Storage</span>
+</div>
+<p class="reset-desc" data-i18n-key="reset_data_desc" style="font-size:13px;color:var(--text-light);line-height:1.6;margin-bottom:12px;">
+Clear all saved data including uploaded logos, QR history, and settings. The app will reset to factory defaults.
+</p>
+<button class="btn btn-secondary" id="resetAllDataBtn" data-i18n-key="reset_data_btn" style="background:rgba(255,59,48,0.08);color:#FF3B30;border:1.5px solid rgba(255,59,48,0.25);">
+🗑️ Clear All Data & Reset
+</button>
+</div>
+<div class="card">
+<div class="card-title">
 <span class="icon" style="background:rgba(107,158,122,0.15);">🔒</span>
 Privacy
 </div>
-<p style="font-size:13px;color:var(--text-light);line-height:1.6;">
+<p style="font-size:13px;color:var(--text-light);line-height:1.6;" data-i18n-key="privacy_desc">
 TextQR processes everything on your device. No data is sent to any server. Your history is stored locally in your browser.
 </p>
 </div>
@@ -215,7 +237,7 @@ TextQR processes everything on your device. No data is sent to any server. Your 
 <button class="btn btn-primary" id="modalCopyBtn">📋 Copy</button>
 </div>
 </div>
-<div class="toast" id="toast"></div>
+<div id="toastContainer" class="toast-container"></div>
 <script src="js/i18n.js"></script>
 <script src="js/config.js"></script>
 <script src="js/ui.js"></script>

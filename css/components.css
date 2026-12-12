@@ -35,6 +35,15 @@ display: inline-block;
 min-width: 80px;
 transition: opacity 0.15s ease;
 }
+.card-title-container {
+    display: flex;
+    align-items: center;
+    margin-bottom: 16px;
+}
+.card-title-container .card-title {
+    flex: 1;
+    min-width: 0;
+}
 /* ============ INPUTS ============ */
 textarea, input[type="text"] {
 width: 100%;
@@ -148,8 +157,61 @@ transition: box-shadow 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 .segment-btn { flex: 1; padding: 10px; border: none; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; background: transparent; color: var(--text-light); transition: background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1), color 0.4s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
 .segment-btn.active { background: white; color: var(--text); box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
 /* ============ HISTORY ============ */
-.history-item { padding: 14px 16px; background: var(--bg); border-radius: 14px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 12px; transition: background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1), transform 0.2s ease; }
-.history-item:active { transform: scale(0.98); background: rgba(0,0,0,0.06); }
+/* Outer shell — invisible, just for swipe structure */
+.history-item {
+  position: relative;
+  overflow: hidden;
+  touch-action: pan-y;
+  margin-bottom: 8px;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  display: block;
+}
+
+/* Visible card — uses YOUR original var(--bg) */
+.history-item-wrapper {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--bg); /* ← your original color */
+  border-radius: 14px;
+  transition: background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1), transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+}
+.history-item-wrapper:active {
+  transform: scale(0.98);
+  background: var(--bg);
+}
+
+/* Delete button — now uses theme color! */
+.history-item-delete {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 80px;
+  background: var(--primary, #ff3b30); /* ← theme color, falls back to red if not defined */
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 600;
+  z-index: 1;
+  border-radius: 0 14px 14px 0;
+  cursor: pointer;
+  transition: filter 0.2s ease;
+}
+.history-item-delete:active {
+  filter: brightness(0.9); /* ← darkens the theme color on press */
+}
+
+/* Inner content — untouched, all your original styles */
 .history-item-content { flex: 1; min-width: 0; }
 .history-item-text { font-size: 14px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .history-item-time { font-size: 11px; color: var(--text-light); margin-top: 4px; }
@@ -158,6 +220,26 @@ transition: box-shadow 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 .type-scan { background: rgba(107,158,122,0.15); color: var(--success); }
 .history-empty { text-align: center; padding: 40px 20px; color: var(--text-light); }
 .history-empty .emoji { font-size: 48px; margin-bottom: 12px; }
+/* ============ HISTORY ACTIONS ROW ============ */
+.history-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  animation: fadeIn 0.3s ease;
+}
+.history-action-btn {
+  flex: 1;
+  margin-top: 0;
+  padding: 12px 8px;
+  font-size: 13px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.history-action-btn:active { transform: scale(0.95); }
 /* ============ GLOBAL TRANSITIONS ============ */
 body { background: var(--bg); color: var(--text); transition: background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1), color 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
 header { transition: background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
@@ -254,3 +336,123 @@ body.modal-open { overflow: hidden; }
 .logo-shape-label { font-size: 12px; color: var(--text-light); }
 .logo-shape-row .segment-btn { padding: 6px 12px; border: 1px solid rgba(0,0,0,0.08); background: var(--card); border-radius: 8px; font-size: 12px; cursor: pointer; }
 .logo-shape-row .segment-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+/* ===== UNIFIED TOAST SYSTEM ===== */
+.toast-container {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+  width: 100%;
+  max-width: 420px;
+}
+
+.toast {
+  background: var(--card);
+  color: var(--text);
+  padding: 14px 18px;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12), 0 2px 6px rgba(0,0,0,0.08);
+  font-size: 14px;
+  line-height: 1.5;
+  width: calc(100% - 32px);
+  pointer-events: auto;
+  opacity: 0;
+  transform: translateY(30px) scale(0.95);
+  transition: opacity 0.35s cubic-bezier(0.21, 1.02, 0.73, 1), 
+              transform 0.35s cubic-bezier(0.21, 1.02, 0.73, 1);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Type variations */
+.toast-success { border-left: 4px solid var(--success); }
+.toast-error   { border-left: 4px solid var(--error); }
+.toast-warning { border-left: 4px solid var(--warning); }
+.toast-info    { border-left: 4px solid var(--primary); }
+
+/* Icon colors — SVG uses currentColor, so this controls the stroke */
+.toast-success .toast-icon { color: var(--success); }
+.toast-error .toast-icon   { color: var(--error); }
+.toast-warning .toast-icon { color: var(--warning); }
+.toast-info .toast-icon    { color: var(--primary); }
+/* Custom theme-colored info icon */
+.custom-info-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  font-size: 12px;
+  font-weight: bold;
+  font-style: italic;
+  line-height: 1;
+}
+/* Ensure SVG icons are properly sized */
+.toast-icon svg {
+  flex-shrink: 0;
+  display: block;
+}
+
+/* Confirm variant */
+.toast-confirm { flex-direction: column; align-items: flex-start; gap: 14px; }
+.toast-confirm-btns { display: flex; gap: 10px; align-self: flex-end; }
+.toast-btn { padding: 8px 16px; border-radius: 10px; border: none; font-size: 13px; font-weight: 600; cursor: pointer; }
+.toast-btn-confirm { background: #FF3B30; color: #fff; }
+.toast-btn-cancel { background: var(--bg); color: var(--text); }
+/* ===== TOAST UPDATE PULSE ===== */
+@keyframes toast-pulse {
+  0%   { transform: translateY(0) scale(1); }
+  50%  { transform: translateY(-2px) scale(1.03); }
+  100% { transform: translateY(0) scale(1); }
+}
+.toast.toast-update {
+  animation: toast-pulse 0.25s ease;
+}
+/* ============ IMAGE UPLOAD BUTTON (Scan Tab) ============ */
+.upload-image-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 18px 16px;
+  border: 2px dashed var(--primary);
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.02);
+  color: var(--primary);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  margin-bottom: 12px;
+  -webkit-tap-highlight-color: transparent;
+}
+.upload-image-btn:active {
+  transform: scale(0.97);
+  background: var(--primary);
+  color: white;
+  border-style: solid;
+}
+.upload-image-btn:hover {
+  background: rgba(0, 0, 0, 0.04);
+  border-color: var(--primary-dark);
+}
+.upload-image-btn .upload-icon {
+  font-size: 20px;
+  line-height: 1;
+}

@@ -21,7 +21,7 @@ TextQR.I18n = (function() {
             "logo_text": "Text",
             "logo_image": "Image",
             "logo_text_placeholder": "Enter text or emoji (use ↵ for new line)",
-            "logo_text_hint": "Max 4 characters (emoji works great!)",
+            "logo_text_hint": "Short text works best for scannability (emoji works great!)",
             "choose_image": "📁 Choose Image",
             "logo_shape": "Shape:",
             "shape_circle": "Circle",
@@ -86,6 +86,27 @@ TextQR.I18n = (function() {
             "toast_paste_hint": "Long-press the text box to paste 📋",
             "toast_content_too_long": "Content too long for QR code 😢",
             "toast_logo_too_long": "Text too long for logo — generated without ⚠️",
+            "reset_data_title": "Data & Storage",
+"reset_data_desc": "Clear all saved data including uploaded logos, QR history, and settings. The app will reset to factory defaults.",
+"reset_data_btn": "🗑️ Clear All Data & Reset",
+"reset_confirm": "This will permanently delete ALL saved data:\n• Uploaded logos\n• QR history\n• All settings\n\nThe page will reload. Are you sure?",
+"reset_done": "All data cleared. The app will now reload.",
+"confirm_yes": "Yes",
+"confirm_no": "No", 
+"confirm_cancel": "Cancel",
+"clear_history_confirm": "Clear all history? This cannot be undone.",
+"export_all": "Export",
+"import_all": "Import",
+"clear_all": "Clear",
+"clear_history_confirm": "Clear all history? This cannot be undone.",
+"toast_no_history_to_export": "No history to export 😢",
+"toast_history_exported": "History exported! 📤",
+"toast_history_imported": "History imported! 📥",
+"toast_import_no_new": "No new items to import",
+"toast_import_failed": "Import failed 😢",
+"toast_import_invalid": "Invalid history file 😢",
+"delete_item": "Delete",
+"toast_item_deleted": "Item deleted 🗑",
             // Language selector
             "language": "Language",
             "lang_en": "English",
@@ -123,7 +144,7 @@ TextQR.I18n = (function() {
             "logo_text": "文字",
             "logo_image": "图片",
             "logo_text_placeholder": "输入文字或表情（用 ↵ 换行）",
-            "logo_text_hint": "最多4个字符（表情效果很好！）",
+            "logo_text_hint": "短文本更易扫描（表情符号效果很好！）",
             "choose_image": "📁 选择图片",
             "logo_shape": "形状：",
             "shape_circle": "圆形",
@@ -188,7 +209,28 @@ TextQR.I18n = (function() {
             "toast_paste_hint": "长按文本框粘贴 📋",
             "toast_content_too_long": "内容太长，无法生成二维码 😢",
             "toast_logo_too_long": "文字太长无法添加图标 — 已生成无图标版本 ⚠️",
-            // Language selector
+"reset_data_title": "数据与存储",
+"reset_data_desc": "清除所有已保存的数据，包括上传的图标、二维码历史和设置。应用将恢复出厂默认。",
+"reset_data_btn": "🗑️ 清除所有数据并重置",
+"reset_confirm": "这将永久删除所有已保存的数据：\n• 上传的图标\n• 二维码历史\n• 所有设置\n\n页面将重新加载。确定吗？",
+"reset_done": "所有数据已清除。应用即将重新加载。",
+"confirm_yes": "是",
+"confirm_no": "否",
+"confirm_cancel": "取消",
+"clear_history_confirm": "清除所有历史记录？此操作无法撤销。",
+"export_all": "导出",
+"import_all": "导入",
+"clear_all": "清除",
+"clear_history_confirm": "清除所有历史记录？此操作无法撤销。",
+"toast_no_history_to_export": "没有历史记录可导出 😢",
+"toast_history_exported": "历史记录已导出！ 📤",
+"toast_history_imported": "历史记录已导入！ 📥",
+"toast_import_no_new": "没有新记录可导入",
+"toast_import_failed": "导入失败 😢",
+"toast_import_invalid": "无效的历史文件 😢",
+"delete_item": "删除",
+"toast_item_deleted": "已删除 🗑",
+// Language selector
             "language": "语言",
             "lang_en": "English",
             "lang_zh": "中文",
@@ -262,20 +304,25 @@ TextQR.I18n = (function() {
             else if (tab === 'settings') btn.innerHTML = '⚙️';
         });
 
-        // Generate tab
-        var genCard = document.querySelector('#generate .card');
-        if (genCard) {
-            var title = genCard.querySelector('.card-title');
-            if (title) {
-                var icon = title.querySelector('.icon');
-                var txt = document.createTextNode(' ' + t('create_qr'));
-                title.innerHTML = '';
-                if (icon) title.appendChild(icon);
-                title.appendChild(txt);
-            }
-            var ta = genCard.querySelector('#textInput');
-            if (ta) ta.placeholder = t('text_placeholder');
+// Generate tab
+var genCard = document.querySelector('#generate .card');
+if (genCard) {
+    var title = genCard.querySelector('.card-title');
+    if (title) {
+        var txtSpan = title.querySelector('.card-title-text');
+        if (txtSpan) {
+            txtSpan.textContent = t('create_qr');
+        } else {
+            // fallback for old structure
+            var icon = title.querySelector('.icon');
+            title.innerHTML = '';
+            if (icon) title.appendChild(icon);
+            title.appendChild(document.createTextNode(' ' + t('create_qr')));
         }
+    }
+    var ta = genCard.querySelector('#textInput');
+    if (ta) ta.placeholder = t('text_placeholder');
+}
         // Logo section
         var logoLabel = document.querySelector('.logo-section .section-label');
         if (logoLabel) logoLabel.textContent = t('center_logo');
@@ -411,8 +458,8 @@ setCards.forEach(function(card) {
                 if (spans[1]) spans[1].textContent = t('haptic_desc');
             }
         });
-        var privacyP = document.querySelector('#settings .card p');
-        if (privacyP) privacyP.textContent = t('privacy_desc');
+var privacyDesc = document.querySelector('[data-i18n-key="privacy_desc"]');
+if (privacyDesc) privacyDesc.textContent = t('privacy_desc');
 
         // Modal
         var modalClose1 = document.getElementById('modalCloseBtn2');
@@ -435,6 +482,13 @@ if (copyScanBtn) copyScanBtn.innerHTML = t('copy_btn');
 
 var openLinkBtn = document.getElementById('openLinkBtn');
 if (openLinkBtn) openLinkBtn.innerHTML = t('open_btn');
+// Reset card translations
+var resetTitle = document.querySelector('[data-i18n-key="reset_data_title"]');
+if (resetTitle) resetTitle.textContent = t('reset_data_title');
+var resetDesc = document.querySelector('[data-i18n-key="reset_data_desc"]');
+if (resetDesc) resetDesc.textContent = t('reset_data_desc');
+var resetBtn = document.querySelector('[data-i18n-key="reset_data_btn"]');
+if (resetBtn) resetBtn.textContent = t('reset_data_btn');
     }
 
     return { init: init, t: t, setLang: setLang, getLang: getLang, applyDOM: applyDOM };

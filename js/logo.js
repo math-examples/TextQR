@@ -105,8 +105,8 @@ function drawImageLogo(canvas, imgData, opts) {
     return new Promise(function(resolve, reject) {
         var ctx = canvas.getContext('2d');
         var center = canvas.width / 2;
-        var bgRadius = opts.bgRadius || Math.floor(canvas.width * 0.15);
-        var logoSize = opts.logoSize || Math.floor(canvas.width * 0.20);
+        var bgRadius = parseInt(opts.bgRadius) || Math.floor(canvas.width * 0.15);
+var logoSize = parseInt(opts.logoSize) || Math.floor(canvas.width * 0.20);
         var themePrimary = getComputedStyle(document.documentElement).getPropertyValue('--primary').trim() || '#B8A89A';
         var themeBg = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || '#FFFFFF';
         ctx.save();

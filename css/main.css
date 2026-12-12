@@ -82,8 +82,9 @@ box-shadow: 0 4px 20px var(--shadow);
 main {
 padding: 20px;
 padding-bottom: max(20px, env(safe-area-inset-bottom));
-max-width: 500px;
-margin: 0 auto;
+width: 100%;
+max-width: 100%;
+margin: 0;
 }
 .tab-content {
 display: none;
@@ -107,21 +108,3 @@ font-size: 11px;
 font-weight: 600;
 margin-top: 12px;
 }
-/* ============ TOAST ============ */
-.toast {
-position: fixed;
-bottom: 30px;
-bottom: max(30px, env(safe-area-inset-bottom));
-left: 50%;
-transform: translateX(-50%) translateY(100px);
-background: var(--text);
-color: white;
-padding: 14px 24px;
-border-radius: 50px;
-font-size: 14px;
-font-weight: 500;
-z-index: 1000;
-transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-box-shadow: 0 10px 40px rgba(0,0,0,0.2);
-}
-.toast.show { transform: translateX(-50%) translateY(0); }

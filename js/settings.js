@@ -15,5 +15,25 @@ if (!enabled) { TextQR.Config.setHistory([]); }
 function toggleHaptic() {
 TextQR.Config.set('hapticEnabled', document.getElementById('hapticToggle').checked);
 }
-return { init: init, toggleHistory: toggleHistory, toggleHaptic: toggleHaptic };
+var isResetting = false;
+
+function resetAllData() {
+    if (isResetting) return; // ✅ Prevent double-fire
+    isResetting = true;
+    
+    TextQR.Toast.confirm(TextQR.I18n.t('reset_confirm'), function() {
+        // Clear all TextQR localStorage keys
+        Object.keys(localStorage).forEach(function(key) {
+            if (key.indexOf('textqr') === 0) localStorage.removeItem(key);
+        });
+        localStorage.removeItem('history_data');
+        localStorage.removeItem('logoImage');
+        localStorage.removeItem('logoType');
+        TextQR.Toast.show(TextQR.I18n.t('reset_done'), 'success', 4000);
+        setTimeout(function() { location.reload(); }, 1500);
+    }, function() {
+        isResetting = false; // ✅ Re-enable if user cancels
+    });
+}
+return { init: init, toggleHistory: toggleHistory, toggleHaptic: toggleHaptic, resetAllData: resetAllData };
 })();

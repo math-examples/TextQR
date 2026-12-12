@@ -37,40 +37,41 @@ setStyle(this.getAttribute('data-style'));
 });
 }
 function initPasteButton() {
-var textInput = document.getElementById('textInput');
-var cardTitle = document.querySelector('#generate .card-title');
-if (!textInput || !cardTitle) return;
-if (document.getElementById('pasteBtn')) return;
-var btn = document.createElement('button');
-btn.id = 'pasteBtn';
-btn.type = 'button';
-btn.className = 'paste-btn-inline';
-btn.innerHTML = '<span class="paste-icon">📋</span><span class="badge"></span>';
-btn.addEventListener('click', function(e) {
-e.preventDefault();
-e.stopPropagation();
-btn.classList.remove('has-badge');
-if (navigator.clipboard && typeof navigator.clipboard.readText === 'function') {
-navigator.clipboard.readText().then(function(text) {
-if (text && text.trim()) {
-textInput.value = text.trim();
-textInput.style.height = 'auto';
-textInput.style.height = Math.min(textInput.scrollHeight, 200) + 'px';
-generate();
-} else {
-TextQR.UI.showToast('toast_clipboard_empty');
-}
-}).catch(function() { fallbackPaste(textInput); });
-} else {
-fallbackPaste(textInput);
-}
-});
-cardTitle.appendChild(btn);
-updatePasteBadge(btn);
-window.addEventListener('focus', function() { updatePasteBadge(btn); });
-document.addEventListener('visibilitychange', function() {
-if (!document.hidden) updatePasteBadge(btn);
-});
+    var textInput = document.getElementById('textInput');
+    var container = document.querySelector('#generate .card-title-container');
+    if (!textInput || !container) return;
+    if (document.getElementById('pasteBtn')) return; // already exists
+
+    var btn = document.createElement('button');
+    btn.id = 'pasteBtn';
+    btn.type = 'button';
+    btn.className = 'paste-btn-inline';
+    btn.innerHTML = '<span class="paste-icon">📋</span><span class="badge"></span>';
+    btn.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        btn.classList.remove('has-badge');
+        if (navigator.clipboard && typeof navigator.clipboard.readText === 'function') {
+            navigator.clipboard.readText().then(function(text) {
+                if (text && text.trim()) {
+                    textInput.value = text.trim();
+                    textInput.style.height = 'auto';
+                    textInput.style.height = Math.min(textInput.scrollHeight, 200) + 'px';
+                    generate();
+                } else {
+                    TextQR.UI.showToast('toast_clipboard_empty');
+                }
+            }).catch(function() { fallbackPaste(textInput); });
+        } else {
+            fallbackPaste(textInput);
+        }
+    });
+    container.appendChild(btn);
+    updatePasteBadge(btn);
+    window.addEventListener('focus', function() { updatePasteBadge(btn); });
+    document.addEventListener('visibilitychange', function() {
+        if (!document.hidden) updatePasteBadge(btn);
+    });
 }
 function updatePasteBadge(btn) {
 if (!btn) return;
@@ -140,7 +141,6 @@ var size = drawSize + padding * 2;
 if (size > 10000) size = 10000;
 canvas.width = size; canvas.height = size;
 drawQR(qr, canvas, size, moduleCount, currentStyle, drawSize, padding);
-TextQR.Config.set('logoBgRadius', null);
 var logoPromise = (logoType !== 'none' && TextQR.Logo && TextQR.Logo.apply) ? TextQR.Logo.apply(canvas) : Promise.resolve();
 logoPromise.then(function() {
 document.getElementById('qrResultCard').style.display = 'block';
